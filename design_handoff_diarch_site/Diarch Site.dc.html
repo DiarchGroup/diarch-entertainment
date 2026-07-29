@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Questrial&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<script src="./image-slot.js"></script>
+<style>
+  html { scroll-behavior: smooth; background: #050505; }
+  @keyframes dc-rise { from { opacity: 0; transform: translateY(46px); } to { opacity: 1; transform: none; } }
+  @keyframes dc-fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes dc-wipe { from { clip-path: inset(0 0 100% 0); opacity: 0; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+  @keyframes dc-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes dc-pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.82); } }
+  @keyframes dc-scroll-dot { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+  [data-reveal] { opacity: 0; }
+  [data-reveal][data-revealed] { animation: dc-rise 800ms cubic-bezier(.16,.84,.3,1) both; }
+  [data-reveal][data-anim="wipe"][data-revealed] { animation: dc-wipe 900ms cubic-bezier(.16,.84,.3,1) both; }
+  [data-reveal][data-anim="num"][data-revealed] { animation: dc-num 1200ms cubic-bezier(.16,.84,.3,1) both; }
+  @keyframes dc-num { 0% { opacity: 0; transform: translateY(70px) scale(.92); -webkit-text-stroke-color: rgba(255,59,48,.55); } 60% { -webkit-text-stroke-color: rgba(255,59,48,.35); } 100% { opacity: 1; transform: none; -webkit-text-stroke-color: rgba(255,255,255,.22); } }
+  [data-reveal][data-delay="60"] { animation-delay: 60ms; }
+  [data-reveal][data-delay="120"] { animation-delay: 120ms; }
+  [data-reveal][data-delay="140"] { animation-delay: 140ms; }
+  [data-reveal][data-delay="160"] { animation-delay: 160ms; }
+  [data-reveal][data-delay="180"] { animation-delay: 180ms; }
+  [data-reveal][data-delay="220"] { animation-delay: 220ms; }
+  [data-reveal][data-delay="260"] { animation-delay: 260ms; }
+  [data-reveal][data-delay="400"] { animation-delay: 400ms; }
+  [data-reveal][data-delay="560"] { animation-delay: 560ms; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; } [data-reveal] { opacity: 1 !important; } }
+  body { margin: 0; background: #050505; color: #fff; font-family: Questrial, sans-serif; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  a:hover { color: #FF3B30; }
+  ::selection { background: #FF3B30; color: #fff; }
+  input::placeholder, textarea::placeholder { color: rgba(255,255,255,.42); }
+</style>
+</helmet>
+
+<div style="background:#050505;color:#fff;min-height:100vh;overflow-x:hidden">
+
+  <header style="position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:26px 48px;background:linear-gradient(180deg,rgba(5,5,5,.92),rgba(5,5,5,0));backdrop-filter:blur(6px)">
+    <a href="#top" style="display:flex;align-items:center;gap:12px">
+      <span style="width:11px;height:11px;border-radius:50%;background:#FF3B30;box-shadow:0 0 14px rgba(255,59,48,.8);animation:dc-pulse 2.4s ease-in-out infinite"></span>
+      <span style="font-family:Archivo,sans-serif;font-weight:700;font-size:19px;letter-spacing:.02em">DIARCH</span>
+    </a>
+    <nav style="display:flex;gap:44px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.72)">
+      <a href="#vision" style="transition:color .25s" style-hover="color:#fff">VISION</a>
+      <a href="#what" style="transition:color .25s" style-hover="color:#fff">WHAT WE DO</a>
+      <a href="#showcase" style="transition:color .25s" style-hover="color:#fff">SHOWCASE</a>
+      <a href="#talent" style="transition:color .25s" style-hover="color:#fff">TALENT</a>
+      <a href="#contact" style="transition:color .25s" style-hover="color:#fff">CONTACT</a>
+    </nav>
+  </header>
+
+  <section id="top" style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 48px 56px;overflow:hidden">
+    <div style="position:absolute;inset:0">
+      <image-slot id="hero-bg" shape="rect" placeholder="Drop the hero film-camera photo"></image-slot>
+    </div>
+    <div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 62% 50%,rgba(120,40,10,.35),rgba(5,5,5,.86) 62%,#050505 100%);pointer-events:none"></div>
+    <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.15) 40%,rgba(5,5,5,.95) 100%);pointer-events:none"></div>
+
+    <div style="position:relative;z-index:2;display:flex;flex-direction:column;gap:64px;padding-top:170px">
+      <div data-reveal="" style="display:flex;justify-content:space-between;align-items:flex-start;gap:40px;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.24em">
+        <div style="display:flex;flex-direction:column;gap:14px">
+          <div style="display:flex;align-items:center;gap:12px;color:rgba(255,255,255,.9)">
+            <span style="width:9px;height:9px;border-radius:50%;background:#FF3B30;animation:dc-pulse 1.6s ease-in-out infinite"></span>
+            <span>REC — BIHAR, INDIA</span>
+          </div>
+          <div style="color:rgba(255,255,255,.55)">OTT · MUSIC · EVENTS · CELEBRITY MANAGEMENT</div>
+        </div>
+        <div style="text-align:right;display:flex;flex-direction:column;gap:8px;color:rgba(255,255,255,.75)">
+          <span>EST. 2024</span>
+          <span>ENTERTAINMENT NETWORK</span>
+        </div>
+      </div>
+
+      <h1 style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(56px,10.6vw,190px);line-height:.86;letter-spacing:-.035em;text-transform:uppercase">
+        <span data-reveal="" data-anim="wipe" data-delay="120" style="display:block">Building</span>
+        <span data-reveal="" data-anim="wipe" data-delay="260" style="display:block">Bihar's</span>
+        <span data-reveal="" data-anim="wipe" data-delay="400" style="display:block;color:#FF3B30">Cultural Economy</span>
+      </h1>
+
+      <div data-reveal="" data-delay="560" style="display:flex;justify-content:space-between;align-items:flex-end;gap:40px">
+        <p style="margin:0;max-width:420px;font-size:17px;line-height:1.6;color:rgba(255,255,255,.6)">An entertainment network financing, producing and distributing the stories of a region the industry keeps skipping.</p>
+        <div style="display:flex;align-items:center;gap:20px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.55)">
+          <span>SCROLL</span>
+          <span style="display:block;position:relative;width:1px;height:52px;background:rgba(255,255,255,.18);overflow:hidden">
+            <span style="position:absolute;inset:0;background:linear-gradient(180deg,transparent,#FF3B30,transparent);animation:dc-scroll-dot 1.9s ease-in-out infinite"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="vision" style="padding:180px 48px 120px;display:flex;flex-direction:column;gap:180px">
+    <div data-reveal="" style="display:grid;grid-template-columns:minmax(240px,0.85fr) minmax(0,1.5fr);gap:60px;align-items:baseline">
+      <div data-reveal="" data-anim="num" data-delay="60" style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(110px,13vw,220px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)">01</div>
+      <div style="display:flex;flex-direction:column;gap:32px;max-width:840px">
+        <h2 data-reveal="" data-anim="wipe" data-delay="120" style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(40px,5.6vw,92px);line-height:1;letter-spacing:-.035em;text-transform:uppercase">The Vision</h2>
+        <p data-reveal="" data-delay="220" style="margin:0;font-size:clamp(18px,1.5vw,26px);line-height:1.55;color:rgba(255,255,255,.66);text-wrap:pretty">Diarch exists to prove that world-class entertainment doesn't need a metro zip code. We are building the infrastructure, the talent pipelines and the distribution muscle to put regional stories on national screens.</p>
+      </div>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:minmax(240px,0.85fr) minmax(0,1.5fr);gap:60px;align-items:baseline">
+      <div data-reveal="" data-anim="num" data-delay="60" style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(110px,13vw,220px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)">02</div>
+      <div style="display:flex;flex-direction:column;gap:32px;max-width:840px">
+        <h2 data-reveal="" data-anim="wipe" data-delay="120" style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(40px,5.6vw,92px);line-height:1;letter-spacing:-.035em;text-transform:uppercase">The Audacity</h2>
+        <p data-reveal="" data-delay="220" style="margin:0;font-size:clamp(18px,1.5vw,26px);line-height:1.55;color:rgba(255,255,255,.66);text-wrap:pretty">We treat culture as an economy. Every film financed, every artist signed and every festival staged is a deliberate investment into a creative ecosystem that has been overlooked for far too long.</p>
+      </div>
+    </div>
+    <div data-reveal="" style="display:grid;grid-template-columns:minmax(240px,0.85fr) minmax(0,1.5fr);gap:60px;align-items:baseline">
+      <div data-reveal="" data-anim="num" data-delay="60" style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(110px,13vw,220px);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.22)">03</div>
+      <div style="display:flex;flex-direction:column;gap:32px;max-width:840px">
+        <h2 data-reveal="" data-anim="wipe" data-delay="120" style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(40px,5.6vw,92px);line-height:1;letter-spacing:-.035em;text-transform:uppercase">The Craft</h2>
+        <p data-reveal="" data-delay="220" style="margin:0;font-size:clamp(18px,1.5vw,26px);line-height:1.55;color:rgba(255,255,255,.66);text-wrap:pretty">Streaming platforms, recording studios, live production and celebrity management — under one roof, one standard, zero compromise. We own the full stack of storytelling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" style="border-top:1px solid rgba(255,255,255,.12);padding:40px 48px 120px">
+    <div data-reveal="" style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.45);padding-bottom:70px">
+      <span style="color:#FF3B30">/ WHAT WE DO</span>
+      <span>05 DIVISIONS</span>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start">
+      <div style="display:flex;flex-direction:column">
+        <sc-for list="{{ divisions }}" as="d" hint-placeholder-count="5">
+          <div onMouseEnter="{{ d.enter }}" style="display:grid;grid-template-columns:52px minmax(0,1fr) 40px;align-items:center;gap:16px;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.12);cursor:pointer">
+            <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;color:{{ d.numColor }};transition:color .35s">{{ d.num }}</span>
+            <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(28px,3.4vw,56px);line-height:1;letter-spacing:-.03em;text-transform:uppercase;color:{{ d.color }};transition:color .35s">{{ d.name }}</span>
+            <span style="font-size:26px;line-height:1;color:#FF3B30;opacity:{{ d.arrow }};transition:opacity .35s">↗</span>
+          </div>
+        </sc-for>
+      </div>
+      <div data-reveal="" data-delay="140" style="position:relative;aspect-ratio:4/5;min-height:520px">
+        <sc-for list="{{ divisions }}" as="d" hint-placeholder-count="5">
+          <div style="position:absolute;inset:0;opacity:{{ d.imgOpacity }};transition:opacity .55s ease">
+            <image-slot id="div-{{ d.num }}" shape="rect" placeholder="{{ d.slotHint }}"></image-slot>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase" style="border-top:1px solid rgba(255,255,255,.12);padding:110px 48px 140px">
+    <div data-reveal="" style="display:flex;justify-content:space-between;align-items:flex-start;gap:60px;padding-bottom:90px">
+      <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(44px,6.6vw,110px);line-height:.9;letter-spacing:-.04em;text-transform:uppercase">The Showcase</h2>
+      <p style="margin:0;max-width:400px;font-size:19px;line-height:1.6;color:rgba(255,255,255,.6)">A glimpse into the productions, releases and spectacles shaping our catalogue.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-auto-rows:300px;gap:28px">
+      <div data-reveal="" style="position:relative;grid-row:span 2;overflow:hidden">
+        <image-slot id="show-1" shape="rect" placeholder="Drop a live-event stage photo"></image-slot>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 45%,rgba(5,5,5,.85));pointer-events:none"></div>
+        <div style="position:absolute;left:36px;bottom:36px;display:flex;flex-direction:column;gap:12px;pointer-events:none">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:#FF3B30">EVENTS · 2025</span>
+          <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(28px,2.6vw,46px);letter-spacing:-.03em;text-transform:uppercase">Patna Live Nights</span>
+        </div>
+      </div>
+      <div data-reveal="" data-delay="160" style="position:relative;overflow:hidden">
+        <image-slot id="show-2" shape="rect" placeholder="Drop a studio microphone photo"></image-slot>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 40%,rgba(5,5,5,.85));pointer-events:none"></div>
+        <div style="position:absolute;left:32px;bottom:32px;display:flex;flex-direction:column;gap:10px;pointer-events:none">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:#FF3B30">MUSIC · ONGOING</span>
+          <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(24px,2.1vw,38px);letter-spacing:-.03em;text-transform:uppercase">Studio Sessions</span>
+        </div>
+      </div>
+      <div data-reveal="" data-delay="160" style="position:relative;overflow:hidden">
+        <image-slot id="show-3" shape="rect" placeholder="Drop an OTT film still"></image-slot>
+        <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,5,5,0) 40%,rgba(5,5,5,.85));pointer-events:none"></div>
+        <div style="position:absolute;left:32px;bottom:32px;display:flex;flex-direction:column;gap:10px;pointer-events:none">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:#FF3B30">OTT · IN POST</span>
+          <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(24px,2.1vw,38px);letter-spacing:-.03em;text-transform:uppercase">Untitled Feature</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="talent" style="border-top:1px solid rgba(255,255,255,.12);padding:110px 48px 130px">
+    <div data-reveal="" style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.45);padding-bottom:70px">
+      <span style="color:#FF3B30">/ TALENT</span>
+      <span>ROSTER — OPEN</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px">
+      <div data-reveal="" data-stagger="90" style="display:flex;flex-direction:column;gap:20px">
+        <div style="aspect-ratio:3/4"><image-slot id="talent-1" shape="rect" placeholder="Drop an artist portrait"></image-slot></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em;text-transform:uppercase">Playback Artists</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.45)">MUSIC</span>
+        </div>
+      </div>
+      <div data-reveal="" data-stagger="90" style="display:flex;flex-direction:column;gap:20px">
+        <div style="aspect-ratio:3/4"><image-slot id="talent-2" shape="rect" placeholder="Drop an actor portrait"></image-slot></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em;text-transform:uppercase">Screen Actors</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.45)">FILM · OTT</span>
+        </div>
+      </div>
+      <div data-reveal="" data-stagger="90" style="display:flex;flex-direction:column;gap:20px">
+        <div style="aspect-ratio:3/4"><image-slot id="talent-3" shape="rect" placeholder="Drop a director portrait"></image-slot></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em;text-transform:uppercase">Directors</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.45)">PRODUCTION</span>
+        </div>
+      </div>
+      <div data-reveal="" data-stagger="90" style="display:flex;flex-direction:column;gap:20px">
+        <div style="aspect-ratio:3/4"><image-slot id="talent-4" shape="rect" placeholder="Drop a creator portrait"></image-slot></div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <span style="font-family:Archivo,sans-serif;font-weight:500;font-size:22px;letter-spacing:-.02em;text-transform:uppercase">Digital Creators</span>
+          <span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:rgba(255,255,255,.45)">SOCIAL</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" style="border-top:1px solid rgba(255,255,255,.12);padding:120px 48px 48px;display:flex;flex-direction:column;gap:110px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:80px;align-items:start">
+      <div data-reveal="" style="display:flex;flex-direction:column;gap:56px">
+        <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:#FF3B30">/ GET IN TOUCH</span>
+        <h2 style="margin:0;font-family:Archivo,sans-serif;font-weight:500;font-size:clamp(64px,10vw,180px);line-height:.84;letter-spacing:-.045em;text-transform:uppercase">
+          <span data-reveal="" data-anim="wipe" style="display:block">Let's</span>
+          <span data-reveal="" data-anim="wipe" data-delay="180" style="display:block;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.32)">Talk</span>
+        </h2>
+        <a href="mailto:hello@diarch.network" style="align-self:flex-start;display:flex;align-items:center;gap:14px;font-family:'Space Mono',monospace;font-size:clamp(14px,1.5vw,22px);letter-spacing:.16em;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.3);transition:color .3s,border-color .3s" style-hover="color:#FF3B30;border-color:#FF3B30">HELLO@DIARCH.NETWORK <span style="font-size:.85em">↗</span></a>
+      </div>
+      <form data-reveal="" data-delay="140" onSubmit="{{ submit }}" style="display:flex;flex-direction:column;gap:44px">
+        <label style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.45)">NAME</span>
+          <input type="text" placeholder="Your name" style="background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.2);outline:none;color:#fff;font-family:Questrial,sans-serif;font-size:22px;padding:6px 0 20px;transition:border-color .3s" style-focus="border-color:#FF3B30" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.45)">EMAIL</span>
+          <input type="email" placeholder="you@company.com" style="background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.2);outline:none;color:#fff;font-family:Questrial,sans-serif;font-size:22px;padding:6px 0 20px;transition:border-color .3s" style-focus="border-color:#FF3B30" />
+        </label>
+        <label style="display:flex;flex-direction:column;gap:16px">
+          <span style="font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;color:rgba(255,255,255,.45)">MESSAGE</span>
+          <textarea rows="4" placeholder="Tell us about your project" style="background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.2);outline:none;color:#fff;font-family:Questrial,sans-serif;font-size:22px;padding:6px 0 20px;resize:none;transition:border-color .3s" style-focus="border-color:#FF3B30"></textarea>
+        </label>
+        <button type="submit" style="margin-top:12px;background:#F5F5F5;color:#050505;border:0;cursor:pointer;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:.24em;padding:30px 40px;display:flex;align-items:center;justify-content:center;gap:14px;transition:background .3s,color .3s" style-hover="background:#FF3B30;color:#fff">{{ sendLabel }} <span>↗</span></button>
+      </form>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.12);padding-top:32px">
+      <span>© 2026 DIARCH ENTERTAINMENT NETWORK</span>
+      <span>PATNA · BIHAR · INDIA</span>
+      <span>INSTAGRAM · YOUTUBE · LINKEDIN</span>
+    </div>
+  </footer>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{}">
+class Component extends DCLogic {
+  state = { active: 1, sent: false };
+
+  componentDidMount() {
+    this._scan = () => {
+      const nodes = Array.from(document.querySelectorAll("[data-reveal]:not([data-revealed])"));
+      nodes.forEach(n => this._io.observe(n));
+    };
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.setAttribute("data-revealed", "");
+        this._io.unobserve(e.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+    this._scan();
+    this._rescan = setInterval(this._scan, 800);
+    this._safety = setTimeout(() => {
+      document.querySelectorAll("[data-reveal]:not([data-revealed])").forEach(n => {
+        const r = n.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) n.setAttribute("data-revealed", "");
+      });
+    }, 1200);
+  }
+
+  componentDidUpdate() { if (this._scan) this._scan(); }
+
+  componentWillUnmount() {
+    if (this._io) this._io.disconnect();
+    clearInterval(this._rescan);
+    clearTimeout(this._safety);
+  }
+  renderVals() {
+    const names = [
+      ["01", "OTT Streaming", "Drop an OTT / screening still"],
+      ["02", "Music Production", "Drop a studio microphone photo"],
+      ["03", "Event Management", "Drop a live-event photo"],
+      ["04", "Celebrity Management", "Drop a talent/red-carpet photo"],
+      ["05", "Talent Development", "Drop a workshop/rehearsal photo"]
+    ];
+    const a = this.state.active;
+    return {
+      sendLabel: this.state.sent ? "MESSAGE SENT" : "SEND MESSAGE",
+      submit: (e) => { e.preventDefault(); this.setState({ sent: true }); },
+      divisions: names.map(([num, name, slotHint], i) => ({
+        num, name, slotHint,
+        color: i === a ? "#ffffff" : "rgba(255,255,255,0.34)",
+        numColor: i === a ? "#FF3B30" : "rgba(255,255,255,0.34)",
+        arrow: i === a ? 1 : 0,
+        imgOpacity: i === a ? 1 : 0,
+        enter: () => this.setState({ active: i })
+      }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
